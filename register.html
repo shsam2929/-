@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إنشاء حساب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./css/login.css">
+  <link rel="stylesheet" href="./css/animations.css">
+</head>
+<body>
+  <main class="page-wrap d-flex align-items-center">
+    <div class="container-xl">
+      <div class="row g-5 align-items-center flex-lg-row-reverse">
+        <div class="col-lg-6">
+          <section class="brand-side text-center text-lg-end">
+            <div class="logo-inner">
+              <img src="img/logo.png" width="200" alt="logo">
+            </div>
+
+            <h1 class="brand-title mb-3">نظام معلومات ذكي<br>لشركة تسويق العقاري</h1>
+            <p class="brand-subtitle mb-5">تقدم خدمة متكاملة لبيع وشراء وتأجير العقارات.</p>
+
+            <div class="features-list me-lg-0 ms-lg-auto">
+              <div class="feature-item d-flex align-items-start justify-content-end gap-3 mb-3">
+                <div class="feature-text">
+                  <h6 class="mb-1">سرعة فائقة</h6>
+                  <p class="mb-0">منصة متينة تتيح لك الوصول الفوري إلى حسابك</p>
+                </div>
+                <div class="feature-icon icon-a"><i class="bi bi-lightning-fill"></i></div>
+              </div>
+
+              <div class="feature-item d-flex align-items-start justify-content-end gap-3 mb-3">
+                <div class="feature-text">
+                  <h6 class="mb-1">أمان بمستوى أمان البنوك</h6>
+                  <p class="mb-0">تشفير 256 بت لحماية بياناتك</p>
+                </div>
+                <div class="feature-icon icon-b"><i class="bi bi-lock-fill"></i></div>
+              </div>
+
+              <div class="feature-item d-flex align-items-start justify-content-end gap-3">
+                <div class="feature-text">
+                  <h6 class="mb-1">أكثر من 50,000 مستخدم موثوق به</h6>
+                  <p class="mb-0">مجتمعنا ينمو باستمرار</p>
+                </div>
+                <div class="feature-icon icon-c"><i class="bi bi-people-fill"></i></div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="col-lg-6">
+          <section class="login-card mx-auto">
+            <div class="text-center mb-4">
+              <h2 class="login-title mb-2">إنشاء حساب</h2>
+              <p class="login-desc mb-0">أدخل بياناتك لإنشاء حساب جديد</p>
+            </div>
+
+            <form>
+              <div class="mb-4">
+                <label class="form-label field-label">الاسم بالكامل</label>
+                <div class="input-wrap">
+                  <i class="bi bi-person-fill input-icon"></i>
+                  <input type="text" class="form-control custom-input" placeholder="اكتب الاسم بالكامل">
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label field-label">البريد الالكتروني</label>
+                <div class="input-wrap">
+                  <i class="bi bi-envelope-fill input-icon"></i>
+                  <input type="email" class="form-control custom-input" placeholder="..........@gmail.com">
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label field-label">العنوان</label>
+                <div class="input-wrap">
+                  <i class="bi bi-geo-alt-fill input-icon"></i>
+                  <input type="text" class="form-control custom-input" placeholder="اكتب العنوان بالكامل">
+                </div>
+              </div>
+
+              <div class="mb-5">
+                <label class="form-label field-label">كلمة السر</label>
+                <div class="input-wrap">
+                  <i class="bi bi-lock-fill input-icon"></i>
+                  <input type="password" class="form-control custom-input" placeholder="••••••••">
+                  <i class="bi bi-eye-fill eye-icon"></i>
+                </div>
+              </div>
+
+              <button type="submit" class="btn submit-btn w-100 mb-4">
+                <span>إنشاء حساب</span>
+                <i class="bi bi-arrow-left-short"></i>
+              </button>
+            </form>
+
+            <div class="text-center account-text">
+              <p class="mb-0">لديك حساب بالفعل؟</p>
+              <a href="login.html" class="create-link">تسجيل الدخول</a>
+            </div>
+
+            <hr class="bottom-line">
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./site-animations.js"></script>
+</body>
+</html>

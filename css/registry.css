@@ -1,0 +1,135 @@
+.active-link {
+  color: #27a4ef !important;
+}
+
+.registry-hero-card {
+  background: #d9dee6;
+  border-radius: 32px;
+}
+
+.registry-hero-card h1 {
+  font-size: clamp(30px, 2.6vw, 46px);
+  line-height: 1.2;
+  font-weight: 800;
+  margin: 0 0 10px;
+}
+
+.registry-hero-card p,
+.section-text {
+  color: #5f6783;
+  font-size: 15px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.registry-hero-card img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.registry-info-card,
+.document-card,
+.registry-form-card {
+  background: #fff;
+  border: 1px solid #d5e9f8;
+  border-radius: 20px;
+}
+
+.registry-info-card {
+  padding: 20px;
+  height: 100%;
+}
+
+.registry-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #e8f4ff;
+  color: #27a4ef;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin-bottom: 12px;
+}
+
+.registry-info-card h2,
+.document-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.registry-info-card p,
+.document-card p {
+  color: #636c8b;
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0;
+}
+
+.registry-image {
+  width: 100%;
+  height: 320px;
+  border-radius: 22px;
+  object-fit: cover;
+}
+
+.registry-list {
+  margin: 0;
+  padding-right: 18px;
+  color: #4f5777;
+  font-size: 15px;
+  line-height: 2;
+}
+
+.document-card {
+  padding: 18px;
+  height: 100%;
+}
+
+.registry-form-card {
+  padding: 24px;
+}
+
+.registry-input {
+  min-height: 46px;
+  border: 1px solid #d3deea;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.registry-input:focus {
+  border-color: #7ec6f3;
+  box-shadow: 0 0 0 0.2rem rgba(39, 164, 239, 0.15);
+}
+
+textarea.registry-input {
+  min-height: 120px;
+}
+
+.registry-submit-btn {
+  background: #27a4ef;
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-weight: 700;
+}
+
+.registry-submit-btn:hover {
+  background: #1697e6;
+  color: #fff;
+}
+
+@media (max-width: 991.98px) {
+  .registry-hero-card img,
+  .registry-image {
+    height: 220px;
+  }
+
+  .registry-form-card {
+    padding: 18px;
+  }
+}

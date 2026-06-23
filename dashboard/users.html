@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم - المستخدمين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./css/dashboard.css">
+  <link rel="stylesheet" href="../css/animations.css">
+</head>
+<body data-page="users">
+  <div class="dashboard-wrap">
+    <aside class="sidebar"><div class="brand-box"><img src="../img/logo.png" alt="logo"><h1>داش بورد العقارات</h1></div><ul class="side-links">
+      <li><a href="index.html" data-page="overview"><i class="bi bi-speedometer2"></i>نظرة عامة</a></li>
+      <li><a href="properties.html" data-page="properties"><i class="bi bi-building"></i>إدارة العقارات</a></li>
+      <li><a href="transactions.html" data-page="transactions"><i class="bi bi-cash-stack"></i>الصفقات</a></li>
+      <li><a href="users.html" data-page="users"><i class="bi bi-people"></i>المستخدمين</a></li>
+      <li><a href="insurance.html" data-page="insurance"><i class="bi bi-shield-check"></i>طلبات التأمين</a></li>
+      <li><a href="messages.html" data-page="messages"><i class="bi bi-chat-dots"></i>رسائل العملاء</a></li>
+      <li><a href="reports.html" data-page="reports"><i class="bi bi-bar-chart-line"></i>التقارير</a></li>
+      <li><a href="settings.html" data-page="settings"><i class="bi bi-gear"></i>الإعدادات</a></li>
+      <li><a href="../home.html"><i class="bi bi-box-arrow-right"></i>العودة للموقع</a></li></ul></aside>
+
+    <main class="content-area">
+      <div class="topbar"><h2>إدارة المستخدمين</h2><span class="admin-chip">Users</span></div>
+      <div class="db-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="m-0">قائمة المستخدمين</h5>
+          <button class="btn btn-db" id="openUserModal"><i class="bi bi-plus-lg"></i> إضافة مستخدم</button>
+        </div>
+        <table class="db-table">
+          <thead><tr><th>الاسم</th><th>البريد</th><th>الهاتف</th><th>النوع</th><th>الحالة</th><th>الإجراءات</th></tr></thead>
+          <tbody id="usersTableBody">
+            <tr><td>محمد عادل</td><td>m.adel@mail.com</td><td>01011223344</td><td>عميل</td><td><span class="badge-soft badge-done">نشط</span></td><td class="d-flex gap-2"><button class="btn btn-sm btn-db-outline action-edit">تعديل</button><button class="btn btn-sm btn-outline-danger action-delete">حذف</button></td></tr>
+            <tr><td>سارة علي</td><td>sara@mail.com</td><td>01099887766</td><td>مالك</td><td><span class="badge-soft badge-done">نشط</span></td><td class="d-flex gap-2"><button class="btn btn-sm btn-db-outline action-edit">تعديل</button><button class="btn btn-sm btn-outline-danger action-delete">حذف</button></td></tr>
+            <tr><td>كريم طارق</td><td>karim@mail.com</td><td>01122334455</td><td>وسيط</td><td><span class="badge-soft badge-pending">مراجعة</span></td><td class="d-flex gap-2"><button class="btn btn-sm btn-db-outline action-edit">تعديل</button><button class="btn btn-sm btn-outline-danger action-delete">حذف</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal fade" id="userModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title" id="userModalTitle">إضافة مستخدم</h5><button type="button" class="btn-close ms-0 me-auto" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <form id="userForm" class="row g-3">
+            <div class="col-12"><label class="form-label">الاسم</label><input id="userName" class="form-control db-input" required></div>
+            <div class="col-12"><label class="form-label">البريد</label><input id="userEmail" type="email" class="form-control db-input" required></div>
+            <div class="col-12"><label class="form-label">الهاتف</label><input id="userPhone" class="form-control db-input" required></div>
+            <div class="col-md-6"><label class="form-label">النوع</label><select id="userRole" class="form-select db-select"><option>عميل</option><option>مالك</option><option>وسيط</option><option>أدمن</option></select></div>
+            <div class="col-md-6"><label class="form-label">الحالة</label><select id="userStatus" class="form-select db-select"><option>نشط</option><option>مراجعة</option><option>موقوف</option></select></div>
+          </form>
+        </div>
+        <div class="modal-footer"><button class="btn btn-db-outline" data-bs-dismiss="modal">إلغاء</button><button class="btn btn-db" form="userForm" type="submit">حفظ</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="userDeleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">تأكيد الحذف</h5><button type="button" class="btn-close ms-0 me-auto" data-bs-dismiss="modal"></button></div><div class="modal-body">هل تريد حذف المستخدم؟</div><div class="modal-footer"><button class="btn btn-db-outline" data-bs-dismiss="modal">إلغاء</button><button class="btn btn-danger" id="confirmUserDelete">حذف</button></div></div></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/dashboard.js"></script>
+  <script>
+    const usersBody = document.getElementById('usersTableBody');
+    const userModal = new bootstrap.Modal(document.getElementById('userModal'));
+    const userDeleteModal = new bootstrap.Modal(document.getElementById('userDeleteModal'));
+    const userForm = document.getElementById('userForm');
+    let editUserRow = null;
+    let deleteUserRow = null;
+
+    function userStatusBadge(s) { return s === 'نشط' ? 'badge-done' : (s === 'مراجعة' ? 'badge-pending' : 'badge-rejected'); }
+
+    function bindUserRow(row) {
+      row.querySelector('.action-edit').addEventListener('click', () => {
+        editUserRow = row;
+        document.getElementById('userModalTitle').textContent = 'تعديل مستخدم';
+        document.getElementById('userName').value = row.cells[0].textContent.trim();
+        document.getElementById('userEmail').value = row.cells[1].textContent.trim();
+        document.getElementById('userPhone').value = row.cells[2].textContent.trim();
+        document.getElementById('userRole').value = row.cells[3].textContent.trim();
+        document.getElementById('userStatus').value = row.cells[4].textContent.trim();
+        userModal.show();
+      });
+      row.querySelector('.action-delete').addEventListener('click', () => { deleteUserRow = row; userDeleteModal.show(); });
+    }
+
+    [...usersBody.querySelectorAll('tr')].forEach(bindUserRow);
+
+    document.getElementById('openUserModal').addEventListener('click', () => {
+      editUserRow = null;
+      userForm.reset();
+      document.getElementById('userModalTitle').textContent = 'إضافة مستخدم';
+      userModal.show();
+    });
+
+    userForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('userName').value.trim();
+      const email = document.getElementById('userEmail').value.trim();
+      const phone = document.getElementById('userPhone').value.trim();
+      const role = document.getElementById('userRole').value.trim();
+      const status = document.getElementById('userStatus').value.trim();
+      if (editUserRow) {
+        editUserRow.cells[0].textContent = name;
+        editUserRow.cells[1].textContent = email;
+        editUserRow.cells[2].textContent = phone;
+        editUserRow.cells[3].textContent = role;
+        editUserRow.cells[4].innerHTML = `<span class="badge-soft ${userStatusBadge(status)}">${status}</span>`;
+        alert('تم تعديل المستخدم');
+      } else {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${name}</td><td>${email}</td><td>${phone}</td><td>${role}</td><td><span class="badge-soft ${userStatusBadge(status)}">${status}</span></td><td class="d-flex gap-2"><button class="btn btn-sm btn-db-outline action-edit">تعديل</button><button class="btn btn-sm btn-outline-danger action-delete">حذف</button></td>`;
+        usersBody.appendChild(tr);
+        bindUserRow(tr);
+        alert('تم إضافة المستخدم');
+      }
+      userModal.hide();
+      userForm.reset();
+    });
+
+    document.getElementById('confirmUserDelete').addEventListener('click', () => {
+      if (!deleteUserRow) return;
+      deleteUserRow.remove();
+      deleteUserRow = null;
+      userDeleteModal.hide();
+      alert('تم حذف المستخدم');
+    });
+  </script>
+  <script src="../site-animations.js"></script>
+</body>
+</html>

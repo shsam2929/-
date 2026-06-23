@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قسم العماير</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./css/home.css">
+  <link rel="stylesheet" href="./css/properties.css">
+  <link rel="stylesheet" href="./css/animations.css">
+</head>
+<body>
+  <header class="site-header py-3">
+    <div class="container main-container">
+      <nav class="top-nav">
+        <a class="brand-logo" href="home.html"><img src="./img/logo.png" alt="logo"></a>
+        <ul class="nav-center">
+          <li><a href="home.html">الصفحة الرئيسية</a></li>
+          <li><a href="properties.html">العقارات</a></li>
+          <li><a href="insurance.html">شركات التامين</a></li>
+          <li><a href="real-estate-registry.html">الشهر العقاري</a></li>
+          <li><a href="about.html">من نحن</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+        </ul>
+        <a class="btn login-btn" href="login.html">تسجيل الدخول</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="properties-hero">
+      <div class="container main-container">
+        <div class="properties-hero-card">
+          <h1>قسم العماير</h1>
+          <p>عمائر سكنية واستثمارية بمساحات متنوعة في مواقع حيوية ومطلوبة</p>
+          <div class="search-box static-search-box property-filter-box">
+            <div class="row g-3 align-items-end">
+              <div class="col-md-4">
+                <label class="filter-label" for="buildingKeyword">ابحث بالموقع أو اسم العمارة</label>
+                <input id="buildingKeyword" class="form-control property-filter-input" type="text" placeholder="مثال: القاهرة أو مدينة نصر">
+              </div>
+              <div class="col-md-3">
+                <label class="filter-label" for="buildingType">نوع العقار</label>
+                <select id="buildingType" class="form-select property-filter-input">
+                  <option value="">كل الأنواع</option>
+                  <option value="سكني">سكني</option>
+                  <option value="إداري">إداري</option>
+                  <option value="استثماري">استثماري</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label class="filter-label" for="buildingPrice">الحد الأقصى للسعر</label>
+                <select id="buildingPrice" class="form-select property-filter-input">
+                  <option value="">أي سعر</option>
+                  <option value="150000">حتى 150,000$</option>
+                  <option value="300000">حتى 300,000$</option>
+                  <option value="500000">حتى 500,000$</option>
+                  <option value="700000">حتى 700,000$</option>
+                </select>
+              </div>
+              <div class="col-md-2">
+                <div class="filter-actions">
+                  <button class="search-btn property-filter-trigger" type="button" aria-label="بحث"><i class="bi bi-search"></i></button>
+                  <button class="btn property-reset-btn" type="button">إعادة</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="properties-list-section section-gap pt-5">
+      <div class="container main-container">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="section-title m-0">العماير المتاحة</h2>
+          <a class="more-link" href="home.html">العودة للرئيسية</a>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <article class="property-card property-open" tabindex="0" role="button" data-operation="بيع" data-location="مدينة نصر" data-description="عمارة سكنية كاملة مناسبة للاستثمار السكني في حي حيوي." data-owner-phone="01112003456" data-owner-email="building1@aqari.com">
+              <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="عمارة">
+              <div class="property-content">
+                <h3>عمارة سكنية - مدينة نصر</h3>
+                <div class="property-meta">8 طوابق <span>1200 متر</span> <span>تشطيب خارجي حديث</span></div>
+                <div class="property-footer"><span>منشور من قبل فؤاد</span><b>$480,000</b></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6">
+            <article class="property-card property-open" tabindex="0" role="button" data-operation="شراء" data-location="الجيزة" data-description="عمارة استثمارية بواجهات زجاجية ومساحات تصلح لمكاتب أو شقق فندقية." data-owner-phone="01122003456" data-owner-email="building2@aqari.com">
+              <img src="https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=800&q=80" alt="عمارة">
+              <div class="property-content">
+                <h3>عمارة استثمارية - الجيزة</h3>
+                <div class="property-meta">10 طوابق <span>1500 متر</span> <span>واجهات زجاجية</span></div>
+                <div class="property-footer"><span>منشور من قبل مروان</span><b>$620,000</b></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6">
+            <article class="property-card property-open" tabindex="0" role="button" data-operation="إيجار" data-location="وسط البلد" data-description="عمارة تجارية في منطقة مركزية تصلح للشركات والمعارض الإدارية." data-owner-phone="01132003456" data-owner-email="building3@aqari.com">
+              <img src="https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=800&q=80" alt="عمارة">
+              <div class="property-content">
+                <h3>عمارة تجارية - وسط البلد</h3>
+                <div class="property-meta">6 طوابق <span>980 متر</span> <span>موقع حيوي</span></div>
+                <div class="property-footer"><span>منشور من قبل سامي</span><b>$410,500</b></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6">
+            <article class="property-card property-open" tabindex="0" role="button" data-operation="بيع" data-location="المنصورة" data-description="عمارة حديثة المرافق والتشطيب مناسبة للسكن أو العائد الإيجاري." data-owner-phone="01142003456" data-owner-email="building4@aqari.com">
+              <img src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=800&q=80" alt="عمارة">
+              <div class="property-content">
+                <h3>عمارة جديدة - المنصورة</h3>
+                <div class="property-meta">7 طوابق <span>1100 متر</span> <span>مرافق مكتملة</span></div>
+                <div class="property-footer"><span>منشور من قبل أمجد</span><b>$355,000</b></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer pt-5 pb-4">
+    <div class="container main-container">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-4">
+          <img src="./img/logo.png" class="footer-logo mb-3" alt="logo">
+          <p class="footer-text">تصفح العماير السكنية والاستثمارية المناسبة للتوسع أو الشراء بعائد قوي.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>شركة</h4>
+          <ul class="list-unstyled footer-links">
+            <li><a href="about.html">نبذة عنا</a></li>
+            <li><a href="properties.html">العقارات</a></li>
+            <li><a href="contact.html">تواصل معنا</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>الأقسام</h4>
+          <ul class="list-unstyled footer-links">
+            <li><a href="villas.html">الفيلات</a></li>
+            <li><a href="buildings.html">العماير</a></li>
+            <li><a href="offices.html">المكاتب</a></li>
+            <li><a href="houses.html">المنازل</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h4>اشترك</h4>
+          <div class="subscribe d-flex align-items-center">
+            <button type="button"><i class="bi bi-arrow-left-short"></i></button>
+            <input type="email" placeholder="البريد الإلكتروني">
+          </div>
+        </div>
+      </div>
+      <p class="copyright mt-4 mb-0">© 2026 جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="propertyDetailsModal" tabindex="-1" aria-hidden="true"></div>
+  <div class="modal fade" id="transactionModal" tabindex="-1" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./property-page.js"></script>
+  <script src="./site-animations.js"></script>
+</body>
+</html>

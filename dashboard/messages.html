@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة التحكم - رسائل العملاء</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./css/dashboard.css">
+  <link rel="stylesheet" href="../css/animations.css">
+</head>
+<body data-page="messages">
+  <div class="dashboard-wrap">
+    <aside class="sidebar"><div class="brand-box"><img src="../img/logo.png" alt="logo"><h1>داش بورد العقارات</h1></div><ul class="side-links">
+      <li><a href="index.html" data-page="overview"><i class="bi bi-speedometer2"></i>نظرة عامة</a></li>
+      <li><a href="properties.html" data-page="properties"><i class="bi bi-building"></i>إدارة العقارات</a></li>
+      <li><a href="transactions.html" data-page="transactions"><i class="bi bi-cash-stack"></i>الصفقات</a></li>
+      <li><a href="users.html" data-page="users"><i class="bi bi-people"></i>المستخدمين</a></li>
+      <li><a href="insurance.html" data-page="insurance"><i class="bi bi-shield-check"></i>طلبات التأمين</a></li>
+      <li><a href="messages.html" data-page="messages"><i class="bi bi-chat-dots"></i>رسائل العملاء</a></li>
+      <li><a href="reports.html" data-page="reports"><i class="bi bi-bar-chart-line"></i>التقارير</a></li>
+      <li><a href="settings.html" data-page="settings"><i class="bi bi-gear"></i>الإعدادات</a></li>
+      <li><a href="../home.html"><i class="bi bi-box-arrow-right"></i>العودة للموقع</a></li></ul></aside>
+
+    <main class="content-area">
+      <div class="topbar"><h2>رسائل العملاء</h2><span class="admin-chip">Inbox</span></div>
+      <div class="db-card">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h5 class="m-0">الوارد</h5>
+          <button class="btn btn-db" id="openMessageModal"><i class="bi bi-plus-lg"></i> إضافة رسالة</button>
+        </div>
+        <table class="db-table">
+          <thead><tr><th>العميل</th><th>الموضوع</th><th>التاريخ</th><th>الحالة</th><th>الإجراءات</th></tr></thead>
+          <tbody id="messagesTableBody">
+            <tr><td>سامي أحمد</td><td>استفسار عن عقار للبيع</td><td>2026-02-26</td><td><span class="badge-soft badge-pending">جديد</span></td><td class="d-flex gap-2"><button class="btn btn-sm btn-db-outline action-edit">تعديل</button><button class="btn btn-sm btn-outline-danger action-delete">حذف</button></td></tr>
+            <tr><td>منة الله</td><td>متابعة طلب تأمين</td><td>2026-02-25</td><td><span class="badge-soft badge-done">تم الرد</span></td><td class="d-flex gap-2"><button class="btn btn-sm btn-db-outline action-edit">تعديل</button><button class="btn btn-sm btn-outline-danger action-delete">حذف</button></td></tr>
+            <tr><td>محمود عادل</td><td>تحديد موعد معاينة</td><td>2026-02-24</td><td><span class="badge-soft badge-pending">جديد</span></td><td class="d-flex gap-2"><button class="btn btn-sm btn-db-outline action-edit">تعديل</button><button class="btn btn-sm btn-outline-danger action-delete">حذف</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal fade" id="messageModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title" id="messageModalTitle">إضافة رسالة</h5><button type="button" class="btn-close ms-0 me-auto" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <form id="messageForm" class="row g-3">
+            <div class="col-12"><label class="form-label">اسم العميل</label><input id="msgClient" class="form-control db-input" required></div>
+            <div class="col-12"><label class="form-label">الموضوع</label><input id="msgSubject" class="form-control db-input" required></div>
+            <div class="col-12"><label class="form-label">التاريخ</label><input id="msgDate" type="date" class="form-control db-input" required></div>
+            <div class="col-12"><label class="form-label">الحالة</label><select id="msgStatus" class="form-select db-select"><option>جديد</option><option>تم الرد</option></select></div>
+          </form>
+        </div>
+        <div class="modal-footer"><button class="btn btn-db-outline" data-bs-dismiss="modal">إلغاء</button><button class="btn btn-db" form="messageForm" type="submit">حفظ</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="messageDeleteModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h5 class="modal-title">تأكيد الحذف</h5><button type="button" class="btn-close ms-0 me-auto" data-bs-dismiss="modal"></button></div><div class="modal-body">هل تريد حذف الرسالة؟</div><div class="modal-footer"><button class="btn btn-db-outline" data-bs-dismiss="modal">إلغاء</button><button class="btn btn-danger" id="confirmMessageDelete">حذف</button></div></div></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/dashboard.js"></script>
+  <script>
+    const msgBody = document.getElementById('messagesTableBody');
+    const msgModal = new bootstrap.Modal(document.getElementById('messageModal'));
+    const msgDeleteModal = new bootstrap.Modal(document.getElementById('messageDeleteModal'));
+    const msgForm = document.getElementById('messageForm');
+    let editMsgRow = null;
+    let deleteMsgRow = null;
+
+    function msgStatusBadge(s) { return s === 'تم الرد' ? 'badge-done' : 'badge-pending'; }
+
+    function bindMsgRow(row) {
+      row.querySelector('.action-edit').addEventListener('click', () => {
+        editMsgRow = row;
+        document.getElementById('messageModalTitle').textContent = 'تعديل الرسالة';
+        document.getElementById('msgClient').value = row.cells[0].textContent.trim();
+        document.getElementById('msgSubject').value = row.cells[1].textContent.trim();
+        document.getElementById('msgDate').value = row.cells[2].textContent.trim();
+        document.getElementById('msgStatus').value = row.cells[3].textContent.trim();
+        msgModal.show();
+      });
+      row.querySelector('.action-delete').addEventListener('click', () => { deleteMsgRow = row; msgDeleteModal.show(); });
+    }
+
+    [...msgBody.querySelectorAll('tr')].forEach(bindMsgRow);
+
+    document.getElementById('openMessageModal').addEventListener('click', () => {
+      editMsgRow = null;
+      msgForm.reset();
+      document.getElementById('messageModalTitle').textContent = 'إضافة رسالة';
+      msgModal.show();
+    });
+
+    msgForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const client = document.getElementById('msgClient').value.trim();
+      const subject = document.getElementById('msgSubject').value.trim();
+      const date = document.getElementById('msgDate').value.trim();
+      const status = document.getElementById('msgStatus').value.trim();
+      if (editMsgRow) {
+        editMsgRow.cells[0].textContent = client;
+        editMsgRow.cells[1].textContent = subject;
+        editMsgRow.cells[2].textContent = date;
+        editMsgRow.cells[3].innerHTML = `<span class="badge-soft ${msgStatusBadge(status)}">${status}</span>`;
+        alert('تم تعديل الرسالة');
+      } else {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${client}</td><td>${subject}</td><td>${date}</td><td><span class="badge-soft ${msgStatusBadge(status)}">${status}</span></td><td class="d-flex gap-2"><button class="btn btn-sm btn-db-outline action-edit">تعديل</button><button class="btn btn-sm btn-outline-danger action-delete">حذف</button></td>`;
+        msgBody.appendChild(tr);
+        bindMsgRow(tr);
+        alert('تم إضافة الرسالة');
+      }
+      msgModal.hide();
+      msgForm.reset();
+    });
+
+    document.getElementById('confirmMessageDelete').addEventListener('click', () => {
+      if (!deleteMsgRow) return;
+      deleteMsgRow.remove();
+      deleteMsgRow = null;
+      msgDeleteModal.hide();
+      alert('تم حذف الرسالة');
+    });
+  </script>
+  <script src="../site-animations.js"></script>
+</body>
+</html>

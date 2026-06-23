@@ -1,0 +1,199 @@
+:root {
+  --motion-duration-fast: 220ms;
+  --motion-duration-base: 620ms;
+  --motion-duration-slow: 900ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-lift: 22px;
+  --motion-shadow: 0 20px 45px rgba(15, 23, 42, 0.16);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity var(--motion-duration-base) var(--motion-ease),
+    transform var(--motion-duration-base) var(--motion-ease);
+}
+
+body.page-ready {
+  opacity: 1;
+  transform: none;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: auto -12% -28% auto;
+  width: 34rem;
+  height: 34rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(15, 118, 110, 0.16) 0%, rgba(15, 118, 110, 0.04) 38%, rgba(15, 118, 110, 0) 72%);
+  filter: blur(10px);
+  pointer-events: none;
+  z-index: 0;
+  animation: ambientFloat 14s ease-in-out infinite;
+}
+
+body > * {
+  position: relative;
+  z-index: 1;
+}
+
+a,
+button,
+.btn,
+.property-card,
+.city-card,
+.company-card,
+.registry-card,
+.contact-card,
+.feature-card,
+.info-card,
+.db-card,
+.stat-card,
+.message-card,
+.table-wrap,
+.property-item,
+.side-links a,
+.form-control,
+.form-select {
+  transition:
+    transform var(--motion-duration-fast) ease,
+    box-shadow var(--motion-duration-fast) ease,
+    background-color var(--motion-duration-fast) ease,
+    border-color var(--motion-duration-fast) ease,
+    color var(--motion-duration-fast) ease,
+    opacity var(--motion-duration-fast) ease;
+}
+
+a:hover,
+button:hover,
+.btn:hover,
+.side-links a:hover {
+  transform: translateY(-2px);
+}
+
+.property-card:hover,
+.city-card:hover,
+.company-card:hover,
+.registry-card:hover,
+.contact-card:hover,
+.feature-card:hover,
+.info-card:hover,
+.db-card:hover,
+.stat-card:hover,
+.message-card:hover,
+.table-wrap:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--motion-shadow);
+}
+
+img {
+  transition:
+    transform 900ms var(--motion-ease),
+    filter 900ms var(--motion-ease);
+}
+
+.property-card:hover img,
+.city-card:hover img,
+.company-card:hover img,
+.registry-card:hover img {
+  transform: scale(1.04);
+  filter: saturate(1.08);
+}
+
+[data-animate] {
+  opacity: 0;
+  transform: translate3d(0, var(--motion-lift), 0) scale(0.985);
+  transition:
+    opacity var(--motion-duration-base) var(--motion-ease),
+    transform var(--motion-duration-base) var(--motion-ease);
+  transition-delay: var(--motion-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+[data-animate].in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+[data-animate="left"] {
+  transform: translate3d(-30px, 0, 0);
+}
+
+[data-animate="right"] {
+  transform: translate3d(30px, 0, 0);
+}
+
+[data-animate="zoom"] {
+  transform: translate3d(0, 22px, 0) scale(0.94);
+}
+
+[data-animate="left"].in-view,
+[data-animate="right"].in-view,
+[data-animate="zoom"].in-view {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.site-header,
+.topbar,
+.sidebar {
+  animation: slideDownSoft var(--motion-duration-slow) var(--motion-ease) both;
+}
+
+section,
+.hero-card,
+.properties-hero-card,
+.promo-card,
+.site-footer,
+.dashboard-wrap .content-area > *,
+.dashboard-wrap aside > * {
+  backface-visibility: hidden;
+}
+
+@keyframes slideDownSoft {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ambientFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  50% {
+    transform: translate3d(-24px, -18px, 0) scale(1.06);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  body,
+  [data-animate] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

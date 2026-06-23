@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>قسم المنازل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./css/home.css">
+  <link rel="stylesheet" href="./css/properties.css">
+  <link rel="stylesheet" href="./css/animations.css">
+</head>
+<body>
+  <header class="site-header py-3">
+    <div class="container main-container">
+      <nav class="top-nav">
+        <a class="brand-logo" href="home.html"><img src="./img/logo.png" alt="logo"></a>
+        <ul class="nav-center">
+          <li><a href="home.html">الصفحة الرئيسية</a></li>
+          <li><a href="properties.html">العقارات</a></li>
+          <li><a href="insurance.html">شركات التامين</a></li>
+          <li><a href="real-estate-registry.html">الشهر العقاري</a></li>
+          <li><a href="about.html">من نحن</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+        </ul>
+        <a class="btn login-btn" href="login.html">تسجيل الدخول</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="properties-hero">
+      <div class="container main-container">
+        <div class="properties-hero-card">
+          <h1>قسم المنازل</h1>
+          <p>منازل جاهزة للسكن ومساحات عائلية متنوعة في مناطق هادئة ومتكاملة</p>
+          <div class="search-box static-search-box property-filter-box">
+            <div class="row g-3 align-items-end">
+              <div class="col-md-4">
+                <label class="filter-label" for="houseKeyword">ابحث بالموقع أو اسم المنزل</label>
+                <input id="houseKeyword" class="form-control property-filter-input" type="text" placeholder="مثال: المنصورة أو بيت عائلي">
+              </div>
+              <div class="col-md-3">
+                <label class="filter-label" for="houseType">نوع العقار</label>
+                <select id="houseType" class="form-select property-filter-input">
+                  <option value="">كل الأنواع</option>
+                  <option value="منزل مستقل">منزل مستقل</option>
+                  <option value="دوبلكس">دوبلكس</option>
+                  <option value="بيت عائلي">بيت عائلي</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label class="filter-label" for="housePrice">الحد الأقصى للسعر</label>
+                <select id="housePrice" class="form-select property-filter-input">
+                  <option value="">أي سعر</option>
+                  <option value="50000">حتى 50,000$</option>
+                  <option value="80000">حتى 80,000$</option>
+                  <option value="100000">حتى 100,000$</option>
+                  <option value="130000">حتى 130,000$</option>
+                </select>
+              </div>
+              <div class="col-md-2">
+                <div class="filter-actions">
+                  <button class="search-btn property-filter-trigger" type="button" aria-label="بحث"><i class="bi bi-search"></i></button>
+                  <button class="btn property-reset-btn" type="button">إعادة</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="properties-list-section section-gap pt-5">
+      <div class="container main-container">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="section-title m-0">المنازل المتاحة</h2>
+          <a class="more-link" href="home.html">العودة للرئيسية</a>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <article class="property-card property-open" tabindex="0" role="button" data-operation="بيع" data-location="المنصورة" data-description="منزل عائلي بواجهة مميزة ومساحة عملية للسكن المباشر." data-owner-phone="01312003456" data-owner-email="house1@aqari.com">
+              <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80" alt="منزل">
+              <div class="property-content">
+                <h3>منزل عائلي - المنصورة</h3>
+                <div class="property-meta">3 نوم <span>240 متر</span> <span>واجهة مميزة</span></div>
+                <div class="property-footer"><span>منشور من قبل وليد</span><b>$74,600</b></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6">
+            <article class="property-card property-open" tabindex="0" role="button" data-operation="شراء" data-location="طنطا" data-description="منزل مستقل قريب من الخدمات الأساسية ومناسب للعائلات." data-owner-phone="01322003456" data-owner-email="house2@aqari.com">
+              <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80" alt="منزل">
+              <div class="property-content">
+                <h3>منزل مستقل - طنطا</h3>
+                <div class="property-meta">4 نوم <span>280 متر</span> <span>قريب من الخدمات</span></div>
+                <div class="property-footer"><span>منشور من قبل سمير</span><b>$81,300</b></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6">
+            <article class="property-card property-open" tabindex="0" role="button" data-operation="إيجار" data-location="الإسكندرية" data-description="بيت دوبلكس بتشطيب فاخر وموقع قريب من المحاور الرئيسية." data-owner-phone="01332003456" data-owner-email="house3@aqari.com">
+              <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80" alt="منزل">
+              <div class="property-content">
+                <h3>بيت دوبلكس - الإسكندرية</h3>
+                <div class="property-meta">4 نوم <span>300 متر</span> <span>تشطيب فاخر</span></div>
+                <div class="property-footer"><span>منشور من قبل نجلاء</span><b>$96,000</b></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6">
+            <article class="property-card property-open" tabindex="0" role="button" data-operation="بيع" data-location="القاهرة الجديدة" data-description="منزل حديث بجراج خاص ومساحات كبيرة مناسب للعائلات الكبيرة." data-owner-phone="01342003456" data-owner-email="house4@aqari.com">
+              <img src="https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=800&q=80" alt="منزل">
+              <div class="property-content">
+                <h3>منزل حديث - القاهرة الجديدة</h3>
+                <div class="property-meta">5 نوم <span>360 متر</span> <span>جراج خاص</span></div>
+                <div class="property-footer"><span>منشور من قبل أحمد</span><b>$118,400</b></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer pt-5 pb-4">
+    <div class="container main-container">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-4">
+          <img src="./img/logo.png" class="footer-logo mb-3" alt="logo">
+          <p class="footer-text">مجموعة من المنازل المناسبة للسكن المباشر مع تفاصيل واضحة وإجراءات حجز سهلة.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>شركة</h4>
+          <ul class="list-unstyled footer-links">
+            <li><a href="about.html">نبذة عنا</a></li>
+            <li><a href="properties.html">العقارات</a></li>
+            <li><a href="contact.html">تواصل معنا</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>الأقسام</h4>
+          <ul class="list-unstyled footer-links">
+            <li><a href="villas.html">الفيلات</a></li>
+            <li><a href="buildings.html">العماير</a></li>
+            <li><a href="offices.html">المكاتب</a></li>
+            <li><a href="houses.html">المنازل</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h4>اشترك</h4>
+          <div class="subscribe d-flex align-items-center">
+            <button type="button"><i class="bi bi-arrow-left-short"></i></button>
+            <input type="email" placeholder="البريد الإلكتروني">
+          </div>
+        </div>
+      </div>
+      <p class="copyright mt-4 mb-0">© 2026 جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="propertyDetailsModal" tabindex="-1" aria-hidden="true"></div>
+  <div class="modal fade" id="transactionModal" tabindex="-1" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./property-page.js"></script>
+  <script src="./site-animations.js"></script>
+</body>
+</html>

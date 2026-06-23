@@ -1,0 +1,395 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الصفحة الرئيسية - العقارات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="./css/home.css">
+  <link rel="stylesheet" href="./css/properties.css">
+  <link rel="stylesheet" href="./css/animations.css">
+</head>
+<body>
+  <header class="site-header py-3">
+    <div class="container main-container">
+      <nav class="top-nav">
+        <a class="brand-logo" href="#"><img src="./img/logo.png" alt="logo"></a>
+        <ul class="nav-center">
+          <li><a href="home.html">الصفحة الرئيسية</a></li>
+          <li><a href="properties.html">العقارات</a></li>
+          <li><a href="insurance.html">شركات التامين</a></li>
+          <li><a href="real-estate-registry.html">الشهر العقاري</a></li>
+          <li><a href="about.html">من نحن</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button class="btn settings-btn" id="settingsToggle" aria-expanded="false" title="إعدادات">
+            <i class="bi bi-gear-fill"></i>
+          </button>
+          <a class="btn login-btn" href="login.html">تسجيل الدخول</a>
+        </div>
+
+        <div class="settings-panel" id="settingsPanel" aria-hidden="true">
+          <button class="settings-close" id="settingsClose" aria-label="إغلاق">×</button>
+          <h4 class="settings-title">خدمة الصيانة</h4>
+          <form id="maintenanceForm">
+            <div class="form-row">
+              <label>اختار نوع الفني</label>
+              <select name="tech" required>
+                <option value="">اختر...</option>
+                <option value="electrician">كهربائي</option>
+                <option value="plumber">سباك</option>
+                <option value="carpenter">نجار</option>
+                <option value="general">صيانة عامة</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label>نوع العقار</label>
+              <select name="property" required>
+                <option value="">اختر...</option>
+                <option value="villa">فيلا</option>
+                <option value="house">منزل</option>
+                <option value="apartment">شقة</option>
+                <option value="shop">محل</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <label>الاسم</label>
+              <input type="text" name="name" placeholder="الاسم الكامل" required>
+            </div>
+
+            <div class="form-row">
+              <label>الهاتف</label>
+              <input type="tel" name="phone" placeholder="رقم الجوال" required>
+            </div>
+
+            <div class="form-row">
+              <label>العنوان</label>
+              <input type="text" name="address" placeholder="العنوان الكامل" required>
+            </div>
+
+            <div class="form-row">
+              <label>ملاحظات</label>
+              <textarea name="notes" rows="3" placeholder="وصف المشكلة أو ملاحظات إضافية"></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn contact-btn">إرسال الطلب</button>
+            </div>
+          </form>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="container main-container">
+        <div class="hero-card position-relative overflow-visible">
+          <div class="hero-text-wrap">
+            <h1 class="hero-title mb-2">نظام معلومات ذكي<br>لشركة تسويق العقاري</h1>
+            <p class="hero-subtitle mb-0">تقدم خدمة متكاملة لبيع وشراء وتأجير العقارات.</p>
+          </div>
+          <!-- Hero background image moved to CSS for full-cover layout -->
+
+          <div class="search-box static-search-box property-filter-box">
+            <div class="row g-3 align-items-end">
+              <div class="col-md-4">
+                <label class="filter-label" for="propertyKeyword">ابحث بالموقع أو اسم العقار</label>
+                <input id="propertyKeyword" class="form-control property-filter-input" type="text" placeholder="مثال: القاهرة أو التجمع">
+              </div>
+              <div class="col-md-3">
+                <label class="filter-label" for="propertyType">نوع العقار</label>
+                <select id="propertyType" class="form-select property-filter-input">
+                  <option value="">كل الأنواع</option>
+                  <option value="شقة">شقة</option>
+                  <option value="فيلا">فيلا</option>
+                  <option value="مجمع سكني">مجمع سكني</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <label class="filter-label" for="propertyPrice">الحد الأقصى للسعر</label>
+                <select id="propertyPrice" class="form-select property-filter-input">
+                  <option value="">أي سعر</option>
+                  <option value="50000">حتى 50,000$</option>
+                  <option value="75000">حتى 75,000$</option>
+                  <option value="100000">حتى 100,000$</option>
+                  <option value="160000">حتى 160,000$</option>
+                </select>
+              </div>
+              <div class="col-md-2">
+                <div class="filter-actions">
+                  <button class="search-btn property-filter-trigger" id="applyPropertyFilter" type="button" aria-label="بحث"><i class="bi bi-search"></i></button>
+                  <button class="btn property-reset-btn" id="resetPropertyFilter" type="button">إعادة</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cities-section section-gap">
+      <div class="container main-container">
+        <h2 class="section-title text-center mb-4">الأقسام الخاصة بالمشروع</h2>
+        <div class="row g-4">
+          <div class="col-6 col-lg-3">
+            <a class="city-card-link" href="villas.html" aria-label="عرض قسم الفيلات">
+              <article class="city-card">
+                <img src="https://images.unsplash.com/photo-1613977257365-aaae5a9817ff?auto=format&fit=crop&w=900&q=80" alt="فيلات">
+                <h3>الفيلات</h3>
+              </article>
+            </a>
+          </div>
+          <div class="col-6 col-lg-3">
+            <a class="city-card-link" href="buildings.html" aria-label="عرض قسم العماير">
+              <article class="city-card">
+                <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=80" alt="عماير">
+                <h3>العماير</h3>
+              </article>
+            </a>
+          </div>
+          <div class="col-6 col-lg-3">
+            <a class="city-card-link" href="offices.html" aria-label="عرض قسم المكاتب">
+              <article class="city-card">
+                <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80" alt="مكاتب">
+                <h3>المكاتب</h3>
+              </article>
+            </a>
+          </div>
+          <div class="col-6 col-lg-3">
+            <a class="city-card-link" href="houses.html" aria-label="عرض قسم المنازل">
+              <article class="city-card">
+                <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=900&q=80" alt="منازل">
+                <h3>المنازل</h3>
+              </article>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="properties section-gap">
+      <div class="container main-container">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="section-title m-0">أضيف مؤخراً</h2>
+          <a class="more-link" href="#">المزيد..</a>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-6">
+            <article class="property-card">
+              <img src="https://images.unsplash.com/photo-1513584684374-8bab748fbf90?auto=format&fit=crop&w=800&q=80" alt="property">
+              <div class="property-content">
+                <h3>103/143 شارع جمال عبدالناصر</h3>
+                <div class="property-meta">مترين 2 نوم <span>150 متر</span> <span>عشر غرف نوم</span></div>
+                <div class="property-footer"><span>منشور من قبل محمد</span><b>$45,545</b></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6">
+            <article class="property-card">
+              <img src="https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=800&q=80" alt="property">
+              <div class="property-content">
+                <h3>103/143 شارع جمال عبدالناصر</h3>
+                <div class="property-meta">مترين 2 نوم <span>150 متر</span> <span>عشر غرف نوم</span></div>
+                <div class="property-footer"><span>منشور من قبل محمد</span><b>$45,545</b></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6">
+            <article class="property-card">
+              <img src="https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?auto=format&fit=crop&w=800&q=80" alt="property">
+              <div class="property-content">
+                <h3>103/143 شارع جمال عبدالناصر</h3>
+                <div class="property-meta">مترين 2 نوم <span>150 متر</span> <span>عشر غرف نوم</span></div>
+                <div class="property-footer"><span>منشور من قبل محمد</span><b>$45,545</b></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6">
+            <article class="property-card">
+              <img src="https://images.unsplash.com/photo-1576941089067-2de3c901e126?auto=format&fit=crop&w=800&q=80" alt="property">
+              <div class="property-content">
+                <h3>103/143 شارع جمال عبدالناصر</h3>
+                <div class="property-meta">مترين 2 نوم <span>150 متر</span> <span>عشر غرف نوم</span></div>
+                <div class="property-footer"><span>منشور من قبل محمد</span><b>$45,545</b></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6">
+            <article class="property-card">
+              <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=800&q=80" alt="property">
+              <div class="property-content">
+                <h3>103/143 شارع جمال عبدالناصر</h3>
+                <div class="property-meta">مترين 2 نوم <span>150 متر</span> <span>عشر غرف نوم</span></div>
+                <div class="property-footer"><span>منشور من قبل محمد</span><b>$45,545</b></div>
+              </div>
+            </article>
+          </div>
+          <div class="col-lg-6">
+            <article class="property-card">
+              <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=80" alt="property">
+              <div class="property-content">
+                <h3>103/143 شارع جمال عبدالناصر</h3>
+                <div class="property-meta">مترين 2 نوم <span>150 متر</span> <span>عشر غرف نوم</span></div>
+                <div class="property-footer"><span>منشور من قبل محمد</span><b>$45,545</b></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo section-gap">
+      <div class="container main-container">
+        <div class="promo-card overflow-hidden">
+          <div class="row g-0 align-items-center">
+            <div class="col-lg-6 order-2 order-lg-1">
+              <img src="https://images.unsplash.com/photo-1479839672679-a46483c0e7c8?auto=format&fit=crop&w=1200&q=80" alt="building">
+            </div>
+            <div class="col-lg-6 order-1 order-lg-2 p-4 p-lg-5">
+              <h2 class="promo-title">ابحث عن أفضل ما يناسبك في مجال العقارات</h2>
+              <p class="promo-subtitle">تقدم خدمة متكاملة لبيع وشراء وتأجير العقارات.</p>
+              <a href="contact.html" class="btn contact-btn">اتصل بنا</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer pt-5 pb-4">
+    <div class="container main-container">
+      <div class="row g-4 align-items-start">
+        <div class="col-lg-4">
+          <img src="./img/logo.png" class="footer-logo mb-3" alt="logo">
+          <p class="footer-text">ابدأ مع المنصة إذا أردت البحث عن بيت الأحلام أو إيجاد أفضل فرصة في سوق العقارات.</p>
+          <div class="social d-flex gap-3">
+            <i class="bi bi-facebook"></i>
+            <i class="bi bi-twitter"></i>
+            <i class="bi bi-instagram"></i>
+            <i class="bi bi-linkedin"></i>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>شركة</h4>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#">نبذة عنا</a></li>
+            <li><a href="#">الوكلاء</a></li>
+            <li><a href="#">مدونة</a></li>
+            <li><a href="contact.html">تواصل معنا</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h4>جولة تعريفية</h4>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#">الميزات</a></li>
+            <li><a href="#">الشركاء</a></li>
+            <li><a href="#">الأسعار</a></li>
+            <li><a href="#">الدعم</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4">
+          <h4>اشترك</h4>
+          <div class="subscribe d-flex align-items-center">
+            <button type="button"><i class="bi bi-arrow-left-short"></i></button>
+            <input type="email" placeholder="البريد الإلكتروني">
+          </div>
+        </div>
+      </div>
+      <p class="copyright mt-4 mb-0">© 2026 جميع الحقوق محفوظة</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function(){
+      const toggle = document.getElementById('settingsToggle');
+      const panel = document.getElementById('settingsPanel');
+      const closeBtn = document.getElementById('settingsClose');
+      const form = document.getElementById('maintenanceForm');
+
+      function openPanel(){
+        panel.setAttribute('aria-hidden', 'false');
+        toggle.setAttribute('aria-expanded', 'true');
+        panel.classList.add('open');
+      }
+
+      function closePanel(){
+        panel.setAttribute('aria-hidden', 'true');
+        toggle.setAttribute('aria-expanded', 'false');
+        panel.classList.remove('open');
+      }
+
+      toggle.addEventListener('click', function(e){
+        e.stopPropagation();
+        const isOpen = panel.classList.contains('open');
+        if(isOpen) closePanel(); else openPanel();
+      });
+
+      closeBtn.addEventListener('click', function(e){ e.stopPropagation(); closePanel(); });
+
+      // Close when clicking outside
+      document.addEventListener('click', function(e){
+        if(!panel.contains(e.target) && e.target !== toggle){
+          closePanel();
+        }
+      });
+
+      // Prevent clicks inside panel from closing
+      panel.addEventListener('click', function(e){ e.stopPropagation(); });
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        const data = new FormData(form);
+        const obj = Object.fromEntries(data.entries());
+        // For now, just log — integrate with backend when available
+        console.log('Maintenance request:', obj);
+        alert('تم إرسال طلب الصيانة. سنتواصل معك قريباً.');
+        form.reset();
+        closePanel();
+      });
+
+      const propertyKeyword = document.getElementById('propertyKeyword');
+      const propertyType = document.getElementById('propertyType');
+      const propertyPrice = document.getElementById('propertyPrice');
+      const applyPropertyFilter = document.getElementById('applyPropertyFilter');
+      const resetPropertyFilter = document.getElementById('resetPropertyFilter');
+
+      function buildPropertiesSearchUrl() {
+        const params = new URLSearchParams();
+        const keyword = (propertyKeyword?.value || '').trim();
+        const type = propertyType?.value || '';
+        const price = propertyPrice?.value || '';
+
+        if (keyword) params.set('keyword', keyword);
+        if (type) params.set('type', type);
+        if (price) params.set('price', price);
+
+        const query = params.toString();
+        return query ? `properties.html?${query}` : 'properties.html';
+      }
+
+      applyPropertyFilter?.addEventListener('click', function(){
+        window.location.href = buildPropertiesSearchUrl();
+      });
+
+      resetPropertyFilter?.addEventListener('click', function(){
+        propertyKeyword.value = '';
+        propertyType.value = '';
+        propertyPrice.value = '';
+      });
+    })();
+  </script>
+  <script src="./site-animations.js"></script>
+</body>
+</html>
+
+
+
